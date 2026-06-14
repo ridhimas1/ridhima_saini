@@ -1,0 +1,412 @@
+# Online Secret Agent Laser Grid Website
+
+**Category:** Web Development
+
+---
+
+## Context
+
+ShadowKey Games is a small browser game studio that builds puzzle, escape room, and spy themed games for casual online players. The studio wants a fully browser playable secret agent puzzle game where a lone operative infiltrates a high security agency building, navigates through locked rooms, disables laser grids, collects access cards, solves keypad puzzles, and escapes through the final exit gate. The game is aimed at casual players who want a short but replayable spy themed challenge they can complete in a single browser session without installing anything.
+
+This milestone covers the complete playable game website delivered as static files that run locally in a browser and require no backend server. The platform target is desktop browsers on Windows and macOS. The game does not need to connect to any online service, user account system, or database. Every game state lives in browser memory for the duration of one session.
+
+---
+
+## Project Information
+
+| Field | Details |
+|---|---|
+| Project Type | Browser Based Puzzle Game Website |
+| Client / Brand | ShadowKey Games |
+| Platform / Medium | Static HTML, CSS, Vanilla JavaScript, Desktop Browser |
+| Deliverable Type | Source code folder, playable local demo, PNG UI references, README |
+| Primary Goal | Deliver a fully playable single session spy puzzle game that runs in a desktop browser with no server required |
+
+---
+
+## Main Goal
+
+Build a complete browser based secret agent laser grid puzzle game for ShadowKey Games. The game must run fully offline from a local folder opened in a desktop browser. Players must be able to explore an agency building, solve all puzzles, collect items, and reach the exit in one session. The game must track progress and show a final result screen with score, time, move count, and alert level.
+
+The delivered website must include all of the following screens and systems working together:
+
+1. Landing page with game title, brief description, and a Start Mission button
+2. Story intro screen that sets the scene before the game begins
+3. Agency map screen showing the building layout and the player's current room position
+4. Multiple explorable room screens with interactive objects, locked doors, laser grids, and collectibles
+5. Laser grid puzzle mechanic with a disable sequence the player must solve
+6. Keypad puzzle mechanic with a numeric code the player must enter
+7. Access card collection system where cards unlock specific doors
+8. Persistent inventory bar visible during all room screens
+9. Alert meter that rises when the player makes wrong moves or triggers alarms
+10. Timer or move counter that tracks session length or number of actions taken
+11. Final escape screen shown after the player reaches the exit gate
+12. Mission result screen showing score, time or move count, alert level reached, and a Replay button
+
+---
+
+## About ShadowKey Games
+
+ShadowKey Games is a small independent browser game studio with a focus on puzzle, escape room, and spy themed games. The studio ships short session games that players can complete in under fifteen minutes and replay to beat their previous performance. There is no existing color palette, logo, or typography system for this specific game title. All visual identity for the game must be created from scratch by the person building the project.
+
+**Brand tone:** tense, atmospheric, cinematic, minimal
+**Game tagline:** `Stay in the shadows. Get out alive.`
+
+---
+
+## Requirements
+
+The complete deliverable is a static web game that runs in a desktop browser from a local folder. The following requirements cover every screen, system, mechanic, and interaction the game must include.
+
+### Landing Page
+
+1. The page displays the game title ShadowKey: Laser Grid in a large, prominent heading.
+2. The page displays the tagline Stay in the shadows. Get out alive. below the title.
+3. The page displays a Start Mission button that takes the player to the story intro screen when clicked.
+4. The landing page uses a dark background with colors drawn from the approved palette listed in the Visual and Technical Specs section of this document.
+5. The landing page includes a brief one to three sentence description of what the game is about, written in spy thriller tone.
+
+### Story Intro Screen
+
+6. The story intro screen displays a scrollable or paginated text block that presents the mission briefing narrative.
+7. The mission briefing must mention the agency building name ShadowKey Facility, the objective of reaching the exit gate on Floor 3, and the instruction to avoid triggering alarms.
+8. A Begin Infiltration button appears at the bottom of the intro text and takes the player to the agency map screen when clicked.
+9. The story intro screen uses the same dark background and color palette as the landing page.
+
+### Agency Map Screen
+
+10. The agency map screen displays a visual grid or diagram of the building layout showing at minimum six rooms across three floors.
+11. Each room on the map is labeled with a room name or code such as Server Room, Vault, Control Room, Corridor A, Security Office, and Exit Gate.
+12. The player's current room is highlighted or marked with a distinct indicator such as a colored icon or blinking dot.
+13. Rooms that the player has already visited are marked differently from unvisited rooms.
+14. The map is not interactive for navigation. The player moves between rooms through room screen directional controls only.
+
+### Room Screens
+
+15. The game contains at minimum six distinct room screens, each with a unique name, background color or illustration, and set of interactive objects.
+16. Each room screen displays the room name in a heading at the top of the screen.
+17. Each room screen displays the inventory bar along the bottom edge of the screen at all times.
+18. Each room screen displays the alert meter, the timer or move counter, and the current room name persistently during play.
+19. Room screens display clickable interactive objects. Each object produces a text response in a message panel when clicked.
+20. At minimum three rooms contain a locked door that requires either an access card or a solved puzzle before the player can proceed.
+21. At minimum two rooms contain a laser grid that the player must disable before passing through.
+22. At minimum two rooms contain a collectible access card that is added to the inventory when clicked.
+23. Players move between rooms using directional buttons labeled North, South, East, or West, or equivalent labeled door buttons. Only unlocked exits are accessible.
+
+### Laser Grid Puzzle
+
+24. The laser grid puzzle screen displays a visual representation of laser beams arranged in a grid or corridor pattern using HTML and CSS.
+25. The player must click or toggle a sequence of switches or nodes in the correct order to disable the laser grid.
+26. The correct disable sequence is fixed per room and defined in the game data. The sequence must contain at minimum four steps.
+27. If the player clicks switches in the wrong order, the puzzle resets to the starting state and the alert meter increases by one level.
+28. When the player completes the correct sequence, a success message is displayed and the laser grid is marked as disabled in the game state.
+29. A disabled laser grid does not reactivate when the player leaves and returns to the room.
+
+### Keypad Puzzle
+
+30. The keypad puzzle screen displays a numeric keypad rendered in HTML with buttons for digits 0 through 9, a confirm button, and a clear button.
+31. The player must enter the correct four digit code to unlock the associated door or container.
+32. The correct code for each keypad is defined in the game data and does not change during the session.
+33. If the player enters a wrong code, a red error message is displayed, the input field clears, and the alert meter increases by one level.
+34. If the player enters the correct code, a green success message is displayed, the door or container unlocks, and the game state updates accordingly.
+35. Each keypad in the game has a different four digit code.
+
+### Access Card System
+
+36. The game contains at minimum three access cards, each with a unique name such as Red Card, Blue Card, and Green Card.
+37. Each access card is displayed as a clickable object inside a specific room. Clicking the card adds it to the player's inventory and removes it from the room.
+38. Locked doors that require an access card display the card name required. When the player approaches that door with the correct card in inventory, the door unlocks automatically without an additional confirmation step.
+39. Access cards remain in inventory for the entire session once collected and cannot be dropped or lost.
+
+### Inventory Bar
+
+40. The inventory bar is a horizontal strip visible at the bottom of every room screen during active gameplay.
+41. The inventory bar displays a labeled slot for each collectible item in the game. Slots for uncollected items appear empty or grayed out.
+42. Collected access cards appear in their inventory slot as a colored icon or labeled badge matching the card name.
+43. The inventory bar updates immediately when the player collects an item, without requiring a screen reload.
+
+### Alert Meter
+
+44. The alert meter is displayed as a visual bar or icon row with five levels: Clear, Caution, Elevated, High, and Critical.
+45. The alert meter starts at Clear at the beginning of every session.
+46. The alert meter increases by one level each time the player enters a wrong keypad code, makes a wrong laser grid move, or clicks a red alarm trigger object in a room.
+47. If the alert meter reaches Critical, the game ends immediately and a Game Over screen is displayed that explains the mission was compromised.
+48. The Game Over screen includes a Retry Mission button that reloads the game from the landing page.
+49. The alert level reached at session end is shown on the final mission result screen.
+
+### Timer and Move Counter
+
+50. The game tracks either elapsed time in seconds since the player clicked Begin Infiltration, or a move counter that increments by one each time the player moves between rooms or interacts with a puzzle.
+51. The current time or move count is displayed persistently on all room screens during gameplay.
+52. The final value of the timer or move counter at session end is displayed on the mission result screen.
+53. The timer or move counter does not reset if the player revisits a room.
+
+### Final Escape Screen and Mission Result
+
+54. The final escape screen is shown when the player reaches the Exit Gate room and it is unlocked.
+55. The final escape screen displays a short congratulations message in spy themed language such as Mission Complete. You made it out clean.
+56. After a two second pause or a button click, the mission result screen is displayed.
+57. The mission result screen displays the player's final score as a number, the time taken or total move count, the alert level reached, a letter grade or rating label, and a Replay Mission button.
+58. The final score is calculated as follows: start with 1000 points, subtract 50 points for each alert level above Clear, and subtract 1 point for each move taken or each second elapsed above 120 seconds.
+59. The Replay Mission button on the result screen reloads the game from the landing page and resets all game state.
+
+### General Technical Requirements
+
+60. All game screens are part of a single HTML file or a small set of static HTML, CSS, and JavaScript files that open correctly by double clicking index.html in a desktop browser with no local server.
+61. The game uses only vanilla JavaScript with no external game engines such as Phaser, Unity, or Godot and no JavaScript frameworks such as React, Vue, or Angular.
+62. CSS animations or transitions are used to indicate state changes such as a door unlocking, a card being collected, or an alert level rising.
+63. The game works correctly in the latest stable version of Google Chrome and Mozilla Firefox on Windows 10 or later.
+64. The game does not make any network requests at runtime. All data, images, and scripts are loaded from the local file system.
+65. The JavaScript source is organized into clearly named functions and files. Each function does one thing. Variable names are descriptive. Comments explain non-obvious logic.
+
+---
+
+## Visual and Technical Specs
+
+### Dimensions
+
+- **Canvas / Screen size:** Game content area fits within a 1280 x 720 px viewport. The page must not scroll horizontally at 1280 px wide.
+- **Inventory bar height:** 80 px fixed at the bottom of the room screen
+- **Alert meter width:** At minimum 200 px wide, displayed in a corner of the room screen
+- **Keypad button size:** Each digit button must be at minimum 48 x 48 px
+
+### Typography
+
+| Usage | Font | Notes |
+|---|---|---|
+| Game title | Orbitron or Share Tech Mono (Google Fonts) | Bold weight, all caps |
+| Headings | Orbitron or Share Tech Mono | Regular or semi-bold |
+| Body and UI text | Roboto Mono or Source Code Pro (Google Fonts) | Regular weight |
+| Alert labels | Roboto Mono | Bold, color coded |
+
+**Not allowed:** decorative script fonts, serif fonts, handwriting fonts, comic style fonts.
+
+### Colors
+
+| Purpose | Color name | Hex |
+|---|---|---|
+| Primary background | Deep Black | `#0A0A0F` |
+| Secondary background | Dark Navy | `#0D1B2A` |
+| Primary accent | Neon Green | `#00FF88` |
+| Secondary accent | Electric Blue | `#00BFFF` |
+| Warning color | Amber | `#FFA500` |
+| Danger and alert | Crimson Red | `#DC143C` |
+| UI text | Off White | `#E8E8E8` |
+| Disabled or inactive | Slate Grey | `#4A4A5A` |
+
+**Color rules:**
+1. Backgrounds must use Deep Black or Dark Navy only. No light or white backgrounds anywhere in the game.
+2. Interactive elements in their default state use Neon Green or Electric Blue for borders or labels.
+3. Alert level Clear uses Neon Green, Caution uses Amber, Elevated uses a mix of Amber and Crimson, High uses Crimson, Critical uses flashing Crimson.
+4. No gradients on functional UI elements such as buttons, inventory slots, or puzzle switches.
+
+### Design Direction
+
+**Do:**
+- Use a monochrome dark spy aesthetic with sharp angular UI elements
+- Use thin single pixel or double pixel borders on panels and cards
+- Use all caps or monospaced text for labels, room names, and status indicators
+- Use CSS animations for subtle glitch or flicker effects on headings and alert state changes
+- Keep the layout minimal and data dense, similar to a tactical mission interface
+
+**Do not:**
+- Use rounded corners larger than 4 px on any element
+- Add photographic backgrounds or complex illustrations
+- Use drop shadows on UI panels
+- Use any color outside the approved palette without explicit approval
+- Use emojis or decorative icon libraries
+
+---
+
+## Reference Materials
+
+The following references describe the visual and interaction style the game should follow. These are style and interaction references only. No content from these references is to be copied.
+
+| Asset | Description |
+|---|---|
+| `data/ui_reference_01.png` | Dark tactical UI panel layout showing alert meter, inventory bar, and room heading placement |
+| `data/ui_reference_02.png` | Laser grid puzzle concept showing beam toggle switches and corridor layout |
+| `data/ui_reference_03.png` | Keypad numeric entry screen with dark background and neon green digit buttons |
+| `data/ui_reference_04.png` | Agency map screen concept showing floor grid and room labels |
+| `data/ui_reference_05.png` | Mission result screen layout showing score, time, alert level, and letter grade |
+
+**How to use these references:** Match the layout proportions, element placement, and color mood shown in the PNG references. The references show spatial arrangement and visual tone, not exact pixel positions. Where a reference conflicts with a requirement in this document, the requirement takes priority.
+
+---
+
+## Technical Requirements
+
+- **Language:** HTML5, CSS3, Vanilla JavaScript (ES6 or later)
+- **No frameworks:** React, Vue, Angular, Svelte, and similar frameworks are not allowed
+- **No game engines:** Phaser, Pixi.js, Unity WebGL, Godot, and similar engines are not allowed
+- **No external libraries:** jQuery and all other JavaScript libraries are not allowed
+- **Fonts:** Google Fonts loaded via a link tag in the HTML head. No other external CDN calls.
+- **Browser support:** Latest stable Google Chrome and latest stable Mozilla Firefox on Windows 10 or later
+- **No server required:** The game must open and run correctly from index.html opened directly in a browser with no localhost server
+- **No network requests at runtime:** The game must not call any API, fetch any remote file, or use WebSockets at runtime
+- **Code quality:** Functions are named clearly and do one thing each. Inline comments explain logic that is not obvious. Files are organized into logical folders.
+
+### Allowed Tech Stack
+
+1. Vanilla HTML5
+2. Vanilla CSS3 including CSS custom properties and keyframe animations
+3. Vanilla JavaScript ES6 or later, split across multiple script files if needed
+4. Google Fonts loaded via link tag only
+
+### Not Allowed
+
+- Any JavaScript framework or library other than vanilla JavaScript
+- Any game engine
+- Backend servers, databases, or cloud services
+- Browser localStorage or sessionStorage for game state (keep state in JavaScript variables only)
+- AI generated code that is not reviewed and understood by the person submitting the project
+- Paid font licenses. Google Fonts only.
+
+---
+
+## Deliverables
+
+| Number | Item | Format | Notes |
+|---|---|---|---|
+| 1 | Complete source code folder | Folder | All HTML, CSS, JS files organized as described below |
+| 2 | index.html | .html | Landing page, entry point of the game |
+| 3 | Game CSS file | .css | All game styles in one or more CSS files inside a css folder |
+| 4 | Game JavaScript files | .js | All game logic in one or more JS files inside a js folder |
+| 5 | UI reference PNGs | .png | Five PNG files inside the data folder matching the references listed above |
+| 6 | README.md | .md | Setup instructions, how to run the game, folder structure description, any known limitations |
+
+### File Naming Convention
+
+All delivered files must follow this exact pattern:
+
+```
+ShadowKey_[item-name]_v[N].[ext]
+```
+
+**Examples:**
+- `ShadowKey_index_v1.html`
+- `ShadowKey_game_v1.js`
+- `ShadowKey_styles_v1.css`
+- `ShadowKey_ui-reference-01_v1.png`
+- `ShadowKey_README_v1.md`
+
+Rules:
+- Use kebab-case for multi-word item names
+- No spaces in any file name
+- No alternate naming structures
+- Version number starts at v1
+
+### Folder Structure
+
+```
+ShadowKey_LaserGrid/
+  index.html
+  css/
+    ShadowKey_styles_v1.css
+  js/
+    ShadowKey_game_v1.js
+    ShadowKey_puzzles_v1.js
+    ShadowKey_ui_v1.js
+  data/
+    ShadowKey_ui-reference-01_v1.png
+    ShadowKey_ui-reference-02_v1.png
+    ShadowKey_ui-reference-03_v1.png
+    ShadowKey_ui-reference-04_v1.png
+    ShadowKey_ui-reference-05_v1.png
+  ShadowKey_README_v1.md
+```
+
+---
+
+## Scope Boundaries
+
+### DO
+
+- Build a complete playable single player game that runs in a desktop browser from a local folder
+- Use placeholder ASCII or CSS drawn art for room backgrounds where photographic assets are not available
+- Define all puzzle codes and laser grid sequences as constants in the JavaScript source
+- Use CSS animations for visual feedback on state changes
+
+### DO NOT
+
+- Build a multiplayer mode or any network connected feature
+- Add a level editor, user account system, leaderboard, or high score server
+- Use any external JavaScript library, game engine, or CSS framework
+- Add sound effects or music (audio is out of scope for this deliverable)
+- Add mobile touch support (desktop browser only for this deliverable)
+- Add a story editor or content management system
+
+---
+
+## Quality Control Pre-Submission Checklist
+
+Before submitting, confirm all of the following:
+
+1. Opening index.html in Chrome from a local folder starts the game with no console errors.
+2. Opening index.html in Firefox from a local folder starts the game with no console errors.
+3. All six room screens are reachable during a single playthrough.
+4. The laser grid puzzle resets correctly when a wrong move is made.
+5. The keypad puzzle rejects wrong codes and accepts the correct code without errors.
+6. Collecting an access card adds it to the inventory bar immediately.
+7. The alert meter increments correctly on wrong puzzle moves and reaches Critical after five wrong actions.
+8. The Game Over screen appears when the alert meter reaches Critical.
+9. The mission result screen shows the correct score, time or move count, and alert level.
+10. The Replay Mission button resets all game state and returns to the landing page.
+11. All files follow the naming convention exactly.
+12. The README explains how to open and play the game in plain language.
+
+---
+
+## Acceptance Checklist
+
+The delivery is complete only when every item below passes:
+
+1. The game opens from index.html in Chrome and Firefox with no console errors.
+2. The landing page displays the game title, tagline, and Start Mission button.
+3. The story intro screen displays the mission briefing and a Begin Infiltration button.
+4. The agency map screen displays at minimum six labeled rooms across three floors.
+5. At minimum six distinct room screens are accessible during gameplay.
+6. At minimum two laser grid puzzles are present and function correctly.
+7. At minimum one keypad puzzle is present and functions correctly.
+8. At minimum three access cards exist and are collectible during gameplay.
+9. The inventory bar is visible on all room screens and updates on item collection.
+10. The alert meter starts at Clear, increments on wrong actions, and triggers Game Over at Critical.
+11. The timer or move counter is visible during gameplay and displayed on the result screen.
+12. The final escape screen and mission result screen are reachable by completing the game.
+13. The score calculation matches the formula defined in requirement 58.
+14. The Replay Mission button resets all state and returns to the landing page.
+15. All delivered files follow the naming convention and folder structure exactly.
+16. The README contains setup instructions and a folder structure description.
+
+---
+
+## Evaluation Criteria
+
+The project will be evaluated against the following:
+
+- Screen completeness: all required screens are present and reachable
+- Puzzle correctness: laser grid and keypad puzzles function exactly as specified
+- Inventory accuracy: access cards are collected, stored, and used correctly
+- Alert meter behavior: level increments on correct triggers and Game Over fires at Critical
+- Score formula accuracy: final score matches the formula defined in requirement 58
+- Code quality: functions are named clearly, comments explain non-obvious logic, files are organized logically
+- Color palette compliance: no colors outside the approved palette are used
+- File naming compliance: all files match the naming convention exactly
+- Browser compatibility: game works in both Chrome and Firefox with no console errors
+- Offline operation: game runs from a local folder with no network requests
+
+---
+
+## Delivery Terms
+
+- **Revisions included:** 1 round of minor revisions after initial delivery
+- **Allowed revision types:** Bug fixes, color or label corrections, minor layout adjustments
+- **What does not count as a revision:** Adding new rooms, adding audio, changing the game genre, or adding mobile support
+- **Delivery method:** ZIP file containing the complete ShadowKey_LaserGrid folder, under 50 MB total
+
+---
+
+## Final Goal
+
+The completed deliverable is a dark, atmospheric, spy themed puzzle game that ShadowKey Games can open in a browser, play from start to finish, and use as a playable demo to showcase the studio's game design style. A player who opens index.html should be able to read the mission briefing, explore six agency rooms, disable laser grids, crack keypad codes, collect access cards, avoid raising the alert level, and escape through the final gate, all in under fifteen minutes, with a result screen that shows them exactly how well they performed and invites them to try again.
+

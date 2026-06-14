@@ -1,0 +1,110 @@
+Rubrics:
+
+1. The landing page displays the game title ShadowKey Laser Grid in a large prominent heading.
+
+2. The landing page displays the tagline Stay in the shadows. Get out alive. below the title with no rephrasing.
+
+3. The landing page displays a Start Mission button that navigates to the story intro screen when clicked.
+
+4. The landing page includes a one to three sentence game description written in spy thriller tone.
+
+5. The landing page uses a background color from the approved palette, either Deep Black number 0A0A0F or Dark Navy number 0D1B2A.
+
+6. The story intro screen displays a scrollable or paginated mission briefing text block before gameplay begins.
+
+7. The mission briefing text mentions the agency building name ShadowKey Facility.
+
+8. The mission briefing text states the objective of reaching the exit gate on Floor 3.
+
+9. A Begin Infiltration button appears on the story intro screen and navigates to the agency map screen when clicked.
+
+10. The agency map screen displays at minimum six rooms across three floors.
+
+11. Each room on the map is labeled with a room name or code such as Server Room, Vault, Control Room, Corridor A, Security Office, or Exit Gate.
+
+12. The player's current room on the map is marked with a distinct visual indicator such as a colored icon or blinking dot.
+
+13. Rooms the player has already visited are displayed differently from unvisited rooms on the map.
+
+14. The map screen does not allow the player to click a room to navigate to it. Navigation happens only through room screen directional controls.
+
+15. The game contains at minimum six distinct room screens, each with a unique name and a unique background color or visual treatment.
+
+16. Each room screen displays the room name in a heading at the top of the screen.
+
+17. The inventory bar is visible along the bottom edge of every room screen during active gameplay.
+
+18. The alert meter and the timer or move counter are visible persistently on all room screens during gameplay.
+
+19. Each room screen contains at minimum one clickable interactive object that produces a text response in a message panel when clicked.
+
+20. At minimum three room screens contain a locked door that requires either an access card or a solved puzzle before the player can proceed through it.
+
+21. At minimum two room screens contain a laser grid that the player must disable before passing through.
+
+22. At minimum two room screens contain a collectible access card object that is added to inventory when clicked.
+
+23. Players move between rooms using directional buttons labeled North, South, East, or West, or labeled door buttons. Only unlocked exits are clickable.
+
+24. The laser grid puzzle screen displays a visual representation of laser beams arranged in a grid or corridor pattern built using HTML and CSS.
+
+25. The correct disable sequence for each laser grid puzzle contains at minimum four steps.
+
+26. When the player clicks switches in the wrong order on a laser grid puzzle, the puzzle resets to its starting state.
+
+27. Each wrong move on a laser grid puzzle increases the alert meter by one level.
+
+28. A laser grid that has been disabled does not reactivate when the player leaves and returns to the room.
+
+29. The keypad puzzle screen displays buttons for digits 0 through 9, a confirm button, and a clear button.
+
+30. Each keypad requires a four digit code to unlock the associated door or container.
+
+31. When a wrong keypad code is entered, a red error message is displayed and the input field clears.
+
+32. Each wrong keypad code entry increases the alert meter by one level.
+
+33. When the correct keypad code is entered, a green success message is displayed and the associated door or container unlocks.
+
+34. Each keypad in the game has a different four digit code from all other keypads in the game.
+
+35. The game contains at minimum three access cards, each with a unique name such as Red Card, Blue Card, and Green Card.
+
+36. Clicking an access card object in a room adds the card to the player's inventory and removes it from the room immediately.
+
+37. A locked door that requires an access card unlocks automatically when the player has the correct card in inventory without requiring an additional confirmation step.
+
+38. The inventory bar displays a labeled slot for each collectible item in the game. Slots for uncollected items appear empty or grayed out.
+
+39. The inventory bar updates to show a newly collected item immediately when the player collects it, without a screen reload.
+
+40. The alert meter has five labeled levels named Clear, Caution, Elevated, High, and Critical.
+
+41. The alert meter starts at the Clear level at the beginning of every new session.
+
+42. When the alert meter reaches the Critical level, the game ends immediately and a Game Over screen is displayed.
+
+43. The Game Over screen includes a Retry Mission button that reloads the game from the landing page.
+
+44. The current elapsed time in seconds or the total move count is displayed persistently on all room screens during gameplay.
+
+45. The timer or move counter starts when the player clicks Begin Infiltration and does not reset when the player revisits a room.
+
+46. The final escape screen displays a congratulations message in spy themed language when the player reaches the unlocked Exit Gate room.
+
+47. The mission result screen displays the player's final score as a number, the time taken or total move count, the alert level reached, and a letter grade or rating label.
+
+48. The final score starts at 1000, subtracts 50 points for each alert level above Clear, and subtracts 1 point for each move taken or each second above 120.
+
+49. The Replay Mission button on the result screen reloads the game from the landing page and resets all game state to its initial values.
+
+50. The game JavaScript uses no external libraries, frameworks, or game engines. Only vanilla JavaScript ES6 or later is used.
+
+51. The game opens and plays correctly by double clicking index.html in Chrome or Firefox with no local server and no network requests.
+
+52. All colors used in the game match one of the eight approved hex values and no additional colors are introduced.
+
+53. All delivered files follow the pattern ShadowKey underscore item name underscore v1 dot extension with no spaces or deviations.
+
+54. A README file named ShadowKey README v1 md is present and contains setup instructions explaining how to open and play the game.
+
